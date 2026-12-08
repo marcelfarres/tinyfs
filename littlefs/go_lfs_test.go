@@ -216,10 +216,13 @@ func TestDirectories(t *testing.T) {
 				for _, info := range infos {
 					seen[info.Name()] = true
 				}
-				if n <= 0 || err == io.EOF {
+				if n > 0 && err == io.EOF {
 					break
 				}
 				check(t, err)
+				if n <= 0 {
+					break
+				}
 			}
 			check(t, dir.Close())
 			if len(seen) != files {
